@@ -1,4 +1,4 @@
-import Head from "next/head";
+﻿import Head from "next/head";
 import Header from "@/components/Header";
 import Background from "@/components/Background";
 import FeatureIndicators from "@/components/FeatureIndicators";
@@ -17,7 +17,7 @@ export default function Home() {
 
       <Header />
 
-      <main className="flex min-h-[calc(100vh-72px-80px)] flex-col items-center justify-center px-6 pt-28 pb-12">
+      <main className="flex flex-col flex-grow items-center justify-center px-6 pt-16 pb-8">
         {/* Hero */}
         <section className="mx-auto max-w-4xl text-center space-y-6">
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight drop-shadow-lg leading-tight">
@@ -28,15 +28,17 @@ export default function Home() {
         </section>
 
         {/* Busca */}
-        <section className="mx-auto mt-10 w-full max-w-lg" aria-label="Formulario de busca">
+        <section className="mx-auto mt-12 w-full max-w-lg" aria-label="Formulario de busca">
           <CepLookup />
         </section>
 
         {/* Indicadores */}
-        <FeatureIndicators />
+        <div className="mt-16"><FeatureIndicators /></div>
       </main>
 
       <Footer />
     </Background>
   );
 }
+
+
