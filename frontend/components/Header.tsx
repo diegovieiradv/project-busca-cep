@@ -11,8 +11,8 @@ export default function Header() {
           <span className="text-lg font-extrabold text-[#0f3d7a] tracking-tight">Busca CEP</span>
         </Link>
         <nav className="flex items-center gap-6 text-sm font-medium text-[#0f3d7a]/80">
-          <a href="/" className="hover:text-[#0f3d7a] transition-colors">Inicio</a>
-          <a href="/sobre" className="hover:text-[#0f3d7a] transition-colors">Sobre</a>
+          <Link href="/" className="hover:text-[#0f3d7a] transition-colors">Inicio</Link>
+          <Link href="/sobre" className="hover:text-[#0f3d7a] transition-colors">Sobre</Link>
           <a href="https://viacep.com.br" target="_blank" rel="noopener noreferrer" className="hover:text-[#0f3d7a] transition-colors">ViaCEP</a>
         </nav>
       </div>

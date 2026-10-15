@@ -51,3 +51,5 @@ npm-debug.log*
 
 ### Artefatos de execução da CLI ###
 /23565-100.json
+
+.vercel

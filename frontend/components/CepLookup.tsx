@@ -71,7 +71,7 @@ export default function CepLookup({ initialCep = "" }: CepLookupProps) {
   const { cep, loading, error, result } = state;
 
   return (
-    <section className="mx-auto mt-6 w-full max-w-md rounded border border-gray-200 bg-white p-4 shadow">
+    <section className="mx-auto mt-6 w-full max-w-md rounded-xl border border-gray-200 bg-white/80 backdrop-blur-sm p-4 shadow-lg shadow-black/5">
       <form
         onSubmit={(event) => void handleSubmit(event)}
         className="flex flex-col gap-3 sm:flex-row sm:items-end"
@@ -90,28 +90,32 @@ export default function CepLookup({ initialCep = "" }: CepLookupProps) {
             onKeyDown={handleKeyDown}
             disabled={loading}
             autoComplete="postal-code"
-            className="w-full rounded border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:bg-gray-100"
+            className="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-[#0f3d7a]/50 focus:outline-none focus:ring-2 focus:ring-[#0f3d7a]/30 disabled:bg-gray-100 disabled:cursor-not-allowed transition-all duration-200"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center justify-center rounded-xl bg-[#0f3d7a] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0f3d7a]/90 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#0f3d7a] transition-all duration-200 shadow-md hover:shadow-lg"
         >
           {loading ? "Buscando..." : "Buscar"}
         </button>
       </form>
 
       {loading && (
-        <p role="status" className="mt-4 text-sm text-gray-600">
-          Buscando CEP...
+        <p role="status" className="mt-4 text-sm text-gray-600 flex items-center gap-2">
+          <svg className="animate-spin -ml-1 h-4 w-4 text-[#0f3d7a]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle className="h-4 w-4" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" strokeOpacity="0.25" strokeLinecap="round" strokeDasharray="16.4" strokeDashoffset="8.2"></circle>
+            <path className="h-4 w-4" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.354 1.336 6.387 3.528 8.326l-.001-.001z" fill="currentColor"></path>
+          </svg>
+          Pesquisando...
         </p>
       )}
 
       {error && (
         <p
           role="alert"
-          className="mt-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+          className="mt-4 rounded-xl border border-red-200 bg-red-50/80 p-3 text-sm text-red-700"
         >
           {error}
         </p>
@@ -121,23 +125,23 @@ export default function CepLookup({ initialCep = "" }: CepLookupProps) {
         <div
           role="region"
           aria-label="Resultado da busca"
-          className="mt-4 space-y-1 rounded border border-gray-200 bg-gray-50 p-3 text-sm text-gray-900"
+          className="mt-4 space-y-2 rounded-xl border border-gray-200 bg-gray-50/80 p-4 text-sm text-gray-900"
         >
           <p>
-            <span className="font-medium">CEP:</span> {result.cep}
+            <span className="font-medium text-[#0f3d7a]">CEP:</span> {result.cep}
           </p>
           <p>
-            <span className="font-medium">Logradouro:</span> {result.logradouro}
+            <span className="font-medium text-[#0f3d7a]">Logradouro:</span> {result.logradouro}
           </p>
           <p>
-            <span className="font-medium">Bairro:</span> {result.bairro}
+            <span className="font-medium text-[#0f3d7a]">Bairro:</span> {result.bairro}
           </p>
           <p>
-            <span className="font-medium">Cidade/UF:</span> {result.localidade}/{result.uf}
+            <span className="font-medium text-[#0f3d7a]">Cidade/UF:</span> {result.localidade}/{result.uf}
           </p>
           {result.complemento && (
             <p>
-              <span className="font-medium">Complemento:</span> {result.complemento}
+              <span className="font-medium text-[#0f3d7a]">Complemento:</span> {result.complemento}
             </p>
           )}
         </div>
