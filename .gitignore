@@ -53,3 +53,7 @@ npm-debug.log*
 /23565-100.json
 
 .vercel
+
+### Artefatos de testes automatizados ###
+.playwright-mcp/
+playwright-screenshots/
